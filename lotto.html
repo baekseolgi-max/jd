@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로또 추첨기</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 40px;
+      background: #f7f7f7;
+      color: #222;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    label,
+    button {
+      display: block;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #0055ff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #003ecb;
+    }
+    .result {
+      margin-top: 16px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .numbers {
+      margin: 8px 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>로또 추첨기</h1>
+    <p>Chrome에서 바로 실행할 수 있는 로또 번호 생성기입니다.</p>
+    <label for="tickets">생성할 티켓 수</label>
+    <input id="tickets" type="number" value="1" min="1" max="10" />
+    <button id="generate">번호 생성</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function generateLottoNumbers() {
+      const numbers = [];
+      while (numbers.length < 6) {
+        const num = Math.floor(Math.random() * 45) + 1;
+        if (!numbers.includes(num)) {
+          numbers.push(num);
+        }
+      }
+      return numbers.sort((a, b) => a - b);
+    }
+
+    function formatNumbers(nums) {
+      return nums.map((n) => String(n).padStart(2, '0')).join(' ');
+    }
+
+    const button = document.getElementById('generate');
+    const ticketsInput = document.getElementById('tickets');
+    const result = document.getElementById('result');
+
+    button.addEventListener('click', () => {
+      const count = Math.max(1, Math.min(10, Number(ticketsInput.value) || 1));
+      const lines = [];
+      for (let i = 1; i <= count; i += 1) {
+        const numbers = generateLottoNumbers();
+        lines.push(`티켓 ${i}: ${formatNumbers(numbers)}`);
+      }
+      result.innerHTML = `<strong>생성된 번호:</strong><div class="numbers">${lines.join('<br />')}</div>`;
+    });
+  </script>
+</body>
+</html>
